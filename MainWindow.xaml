@@ -224,7 +224,6 @@ Background="DeepSkyBlue"
 Foreground="Black"
 FontWeight="Bold"
 Click="show_history"/>
-
         </Grid>
 
     </Grid>

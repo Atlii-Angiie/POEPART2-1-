@@ -133,8 +133,6 @@ namespace POEPART2
                     return;
                 }
 
-
-
                 // Check if the question contains only special characters or empty after cleaning
                 if (questions.Length == 0 || string.IsNullOrWhiteSpace(questions))
                 {
@@ -299,33 +297,35 @@ namespace POEPART2
 
             }
 
-            //end of ai_chat method
+        //end of ai_chat method
 
 
-            //method to remove special characters
-            private string RemoveSpecialCharacters(string input)
+        //method to remove special characters
+        private string RemoveSpecialCharacters(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+                return string.Empty;
+
+            StringBuilder sanitized = new StringBuilder();
+
+            foreach (char c in input)
             {
-                if (string.IsNullOrWhiteSpace(input))
-                    return string.Empty;
-
-                StringBuilder sanitized = new StringBuilder();
-
-                foreach (char c in input)
+                // Keep letters, numbers, spaces, and basic punctuation
+                if (char.IsLetterOrDigit(c) || char.IsWhiteSpace(c) || c == '\'' || c == '-')
                 {
-                    // Keep letters, numbers, spaces, and basic punctuation
-                    if (char.IsLetterOrDigit(c) || char.IsWhiteSpace(c) || c == '\'' || c == '-')
-                    {
-                        sanitized.Append(c);
-                    }
-                    else
-                    {
-                        // Replace other special characters with space
-                        sanitized.Append(' ');
-                    }
+                    sanitized.Append(c);
                 }
+                else
+                {
+                    // Replace other special characters with space
+                    sanitized.Append(' ');
+                }
+            
+        }
 
-                // Clean up extra spaces and trim
-                string result = sanitized.ToString();
+
+            // Clean up extra spaces and trim
+            string result = sanitized.ToString();
                 result = System.Text.RegularExpressions.Regex.Replace(result, @"\s+", " ").Trim();
 
                 return result;
