@@ -216,14 +216,14 @@
                 />
             <Button
     x:Name="history_button"
-    Height="50"
-    Width="100"
-    Margin="720,460,0,0"
-    Content="History"
-    Background="DeepSkyBlue"
-    Foreground="Black"
-    FontWeight="Bold"
-    Click="show_history"/>
+Height="50"
+Width="100"
+Margin="720,460,0,0"
+Content="History"
+Background="DeepSkyBlue"
+Foreground="Black"
+FontWeight="Bold"
+Click="show_history"/>
 
         </Grid>
 

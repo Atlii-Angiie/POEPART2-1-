@@ -87,15 +87,10 @@ namespace POEPART2
                 }//end of the loop
 
 
-
-
-
                 //return the status of found or not [ true or false ]
                 return found_name;
 
             }//end check method
-
-
 
             //error method
             private void error_method(string name, string message, ListView chats)
