@@ -84,7 +84,7 @@ namespace POEPART2
             if (!string.IsNullOrWhiteSpace(username))
             {
                 username_grid.Visibility = Visibility.Hidden;
-                chat_grid.Visibility = Visibility.Visible;
+                chat_grid.Visibility =Visibility.Visible;
             }
         }
             
